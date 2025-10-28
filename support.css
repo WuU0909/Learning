@@ -1,0 +1,301 @@
+/* container height */
+/* 取消默认margin、padding */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segor UI','Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#Container{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* 导航栏样式 */
+#header{
+    background: linear-gradient(135deg,#1f4e5f 0%,#aacfd0 100%);
+    padding: 20px;
+    width: 100%;
+    height: 150px;
+    flex: 1;
+    color: #f4f7f7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#container{
+    display: flex;
+    overflow: hidden;
+    flex: auto;
+}
+
+/* 左侧栏样式 */
+#aside{
+    background-color: #679999;
+    height: 100%;
+    flex-direction: column;
+    overflow-y: auto;
+    padding-top: 20px;
+    transition: all 0.3s ease;
+}
+.aside1{
+    width: 150px;
+}
+.aside0{
+    width: 0px;
+}
+
+
+#switch{
+    width: 4rem;
+    height: 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #aacfd0;
+    border-radius: 4px;
+    justify-self: left;
+    margin-left: 1rem;
+    transition: all 0.3s ease;
+}
+#icon{
+    font-size: 40px;
+    color: #1f4e5f;
+}
+#switch:hover{
+    background-color: #679999;
+}
+#icon:hover{
+    color: #aacfd0;
+}
+
+#logo{
+    font-size: 4rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#left{
+    width: fit-content;
+    gap: 4rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+/* nav的element */
+.navele{
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* navele的a链接 */
+.navele a{
+    color: #f4f7f7;
+    text-decoration: none;
+    font-size: 30px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+}
+
+.navele a:hover{
+    background-color: #1f4e5f;
+    color: #aacfd0;
+}
+
+#aside:hover{
+    width: 300px;
+}
+
+/* aside的元素 */
+.asidea{
+    width: 100%;
+    height: 70px;
+    text-align: center;
+    justify-content: center;
+    /* 文本 */
+    color: #f4f7f7;
+    text-decoration: none;
+    font-size: 30px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.asidea:hover{
+    border-top:3px solid #1f4e5f;
+    border-bottom:3px solid #1f4e5f;
+    border-left: none;
+    border-right: none;
+    color: #f4f7f7;
+}
+
+.asideac{
+    background-color: #1f4e5f;
+    border-left: 5px solid ;
+}
+
+/* 给点击后的asidea左侧添加个条 */
+.asideac:after{
+    content: '';
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 10px;
+}
+
+/* 内容框架 */
+#main{
+    background-color: #f4f7f7;
+    flex: auto;
+    width: auto;
+    padding: 40px;
+    overflow-y: auto;
+    display: flex;
+    /* grid-template-columns: repeat(auto-fill,minmax(350,1fr)); */
+    gap: 30px;
+}
+
+.cardGroups{
+    display: none;
+    /* grid-column: 1/-1; */
+    /* grid-template-columns: repeat(auto-fill,minmax(350,1fr)); */
+    width: 100%;
+    gap: 30px;
+    animation: fadeIn 0.5s ease ;
+}
+
+.categoryTitle{
+    color: #1f4e5f;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #aacfd0;
+    text-align: center;
+    font-size: 50px;
+    font-weight: 30px;
+}
+
+.card{
+    /* 卡片本体样式 */
+    background:linear-gradient(135deg,rgba(170, 207, 208, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 6px 6px 15px #1f4e5f;
+    height: fit-content;
+    min-height: 300px;
+    /* 内部布局 */
+    overflow: hidden;
+    padding: 25px;
+    display: grid;
+    grid-template-rows: max-content 1fr max-content;
+    /* 动画 */
+    transition: all 0.3s ease;
+    /* position: absolute; */
+}
+
+.card-header{
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    font-size: 2rem;
+    color: #1f4e5f;
+    border-bottom: 2px solid #1f4e5f;
+    font-weight: bold;
+}
+
+.card-content{         
+    grid-row: 2;   
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #1f4e5f;
+    margin-bottom: 20px;
+}
+
+.cardGroups.cardGroupsc{
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.card:hover{
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 10px 10px 25px rgba(7, 18, 22, 0.3);
+    backdrop-filter: blur(15px);
+}
+
+#create{
+    width: 80px;
+    height: 80px;
+    border-radius: 40px;
+    background-color: #0e272f;
+    z-index: 10;
+
+    position: fixed;
+    right: 50px;
+    bottom: 50px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#Plus{
+    color: #f4f7f7;
+    font-size: 50px;
+}
+
+.frame{
+    grid-row: 3;
+    line-height: 1.6rem;
+    display: flex;
+    justify-content: space-between;
+}
+.card-date{
+    font-size: 1rem;
+    width: fit-content;
+    color: rgb(63, 70, 68);
+}
+
+.like-frame{
+    width: fit-content;
+    color: #1f4e5f;
+    font-size: 1.5rem;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.like-container{
+    border-radius: 4px;
+    display: flex;
+    flex-direction: row;
+    transition: all 0.3s ease;
+    padding: 10px;
+}
+.like-container:hover{
+    background-color: #679999;
+}
+/* 本来想尝试一下做个添加帖子的功能，放弃了 */
+/* #blur{
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: blur(50px);
+    opacity: 1;
+    overflow: hidden;
+    z-index: 11;
+    display: none;
+}
+.blurc{
+    display: flex;
+} */
